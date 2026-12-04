@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Light: Shadows and Reflections — 50-Mark Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#22303b; --paper:#fbfaf6; --card:#ffffff;
+  --accent:#e0703a; --accent-dk:#b6501f; --accent-lt:#ffe6d5;
+  --teal:#2f8f7f; --teal-dk:#1e6a5c; --teal-lt:#dcf2ee;
+  --plum:#7a5cc2; --plum-lt:#ece6fb;
+  --gold:#d9a441; --gold-lt:#fbf0d9;
+  --line:#e7e2d8; --shadow:0 3px 0 var(--line);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Nunito',sans-serif; line-height:1.55;
+  padding-bottom:60px;
+}
+h1,h2,h3,.brand,.tabbtn,.xp-label{font-family:'Fredoka One',cursive}
+h1{font-size:clamp(1.6rem,4vw,2.3rem); margin:0}
+h2{font-size:1.35rem; color:var(--accent-dk); margin:0 0 .6em}
+h3{font-size:1.05rem; color:var(--teal-dk); margin:1.1em 0 .4em}
+p{margin:.4em 0}
+.top{
+  background:linear-gradient(135deg,var(--accent) 0%,var(--gold) 100%);
+  color:#fff; padding:22px 18px 70px;
+  position:relative; overflow:hidden;
+}
+.top::after{
+  content:""; position:absolute; right:-40px; bottom:-60px;
+  width:220px; height:220px; border-radius:50%;
+  background:rgba(255,255,255,.12);
+}
+.top-inner{max-width:960px; margin:0 auto; position:relative; z-index:1}
+.eyebrow{font-size:.85rem; opacity:.9; font-weight:800}
+.wrap{max-width:960px; margin:-46px auto 0; padding:0 16px; position:relative; z-index:2}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:20px 22px; margin-bottom:18px;
+}
+.tabs{
+  display:flex; gap:8px; background:var(--card); border:1px solid var(--line);
+  border-radius:16px; padding:6px; margin-bottom:18px; box-shadow:var(--shadow);
+  flex-wrap:wrap;
+}
+.tabbtn{
+  flex:1; min-width:140px; border:none; background:transparent; color:var(--ink);
+  padding:12px 10px; border-radius:11px; cursor:pointer; font-size:.95rem;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  transition:background .15s, color .15s;
+}
+.tabbtn.active{background:var(--accent); color:#fff}
+.panel{display:none}
+.panel.active{display:block; animation:fade .25s ease}
+@keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+.badge{
+  display:inline-block; font-size:.72rem; font-weight:800; padding:3px 10px;
+  border-radius:999px; margin-left:6px; vertical-align:middle;
+}
+.b2{background:var(--teal-lt); color:var(--teal-dk)}
+.b3{background:var(--gold-lt); color:#8a6415}
+.b5{background:var(--plum-lt); color:#4f3a91}
+.section-note{
+  background:var(--teal-lt); border-left:5px solid var(--teal);
+  padding:12px 14px; border-radius:8px; margin:10px 0;
+}
+table{width:100%; border-collapse:collapse; margin:10px 0; font-size:.94rem}
+th,td{border:1px solid var(--line); padding:8px 10px; text-align:left}
+th{background:var(--accent-lt); color:var(--accent-dk)}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+.qitem{
+  border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:12px 0;
+  background:#fffefb;
+}
+.qhead{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.qtext{font-weight:700}
+.showbtn{
+  border:2px solid var(--teal); color:var(--teal-dk); background:#fff;
+  border-radius:8px; padding:6px 12px; font-size:.82rem; cursor:pointer; white-space:nowrap;
+  font-weight:800;
+}
+.showbtn:hover{background:var(--teal); color:#fff}
+.answer{
+  display:none; margin-top:10px; background:var(--teal-lt); border-radius:8px;
+  padding:10px 12px; font-size:.94rem;
+}
+.answer.show{display:block}
+.quiz-top{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px}
+.xp-box{display:flex; align-items:center; gap:10px}
+.xp-label{color:var(--accent-dk); font-size:.95rem}
+.bar{width:150px; height:12px; background:var(--line); border-radius:999px; overflow:hidden}
+.bar-fill{height:100%; width:0%; background:linear-gradient(90deg,var(--teal),var(--accent)); transition:width .4s ease}
+.qz{
+  border:1px solid var(--line); border-radius:12px; padding:16px; margin:14px 0; background:#fffefb;
+}
+.qz .qtext{margin-bottom:10px}
+.opt{
+  display:block; width:100%; text-align:left; padding:10px 12px; margin:6px 0;
+  border:2px solid var(--line); border-radius:10px; background:#fff; cursor:pointer; font-family:inherit; font-size:.95rem;
+}
+.opt:hover{border-color:var(--accent)}
+.opt.correct{border-color:var(--teal); background:var(--teal-lt); font-weight:800}
+.opt.wrong{border-color:#c85a4c; background:#fbe6e2; font-weight:800}
+.opt[disabled]{cursor:default}
+.explain{display:none; margin-top:8px; font-size:.9rem; background:var(--plum-lt); padding:10px 12px; border-radius:8px}
+.explain.show{display:block}
+.ar{font-size:.92rem; background:var(--gold-lt); border-radius:8px; padding:10px 12px; margin-bottom:10px}
+.finish{
+  text-align:center; padding:30px 20px; display:none;
+}
+.finish.show{display:block}
+.finish h2{font-size:1.6rem}
+.medal{font-size:3rem}
+.resetbtn{
+  margin-top:14px; background:var(--accent); color:#fff; border:none; border-radius:10px;
+  padding:10px 18px; font-family:'Fredoka One',cursive; cursor:pointer; font-size:.95rem;
+}
+footer{max-width:960px; margin:20px auto 0; padding:0 16px; font-size:.8rem; color:#8a8377; text-align:center}
+@media(max-width:600px){ .wrap{margin-top:-34px} .card{padding:16px} }
+
+.scorebar{position:sticky; top:8px; z-index:10; background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 14px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; gap:12px; box-shadow:var(--shadow); flex-wrap:wrap}
+.score-big{font-family:'Fredoka One',cursive; font-size:1.3rem; color:var(--accent-dk)}
+.mk{border:2px solid var(--plum); background:#fff; color:#4f3a91; border-radius:8px; padding:4px 12px; cursor:pointer; font-weight:800; margin:4px 6px 0 0; font-family:inherit}
+.mk.sel{background:var(--plum); color:#fff}
+.selfmark{margin-top:10px; padding-top:8px; border-top:1px dashed var(--line); font-size:.9rem}
+.sq{border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:12px 0; background:#fffefb}
+.results{display:none; text-align:center; padding:24px 16px}
+.results.show{display:block}
+.results table{max-width:420px; margin:12px auto}
+.finishbtn{background:var(--teal); color:#fff; border:none; border-radius:10px; padding:12px 22px; font-family:'Fredoka One',cursive; font-size:1rem; cursor:pointer}
+</style></head><body>
+<div class="top"><div class="top-inner">
+<div class="eyebrow">CLASS 7 SCIENCE &middot; NCERT CURIOSITY &middot; CHAPTER 11 &middot; 50 MARKS</div>
+<h1>💡 Light: Shadows and Reflections — Quiz</h1></div></div>
+<div class="wrap">
+<div class="scorebar"><div class="score-big">Score: <span id="score">0</span> / 50</div>
+<div class="xp-box"><span class="xp-label" id="prog"></span><div class="bar"><div class="bar-fill" id="barFill"></div></div></div></div>
+<div class="card"><h2>Instructions</h2><p>Total: <strong>50 marks</strong> &middot; 30 questions. Sections A&ndash;C are auto-marked (1 mark each). In Sections D&ndash;F, write your answer first, then reveal the model answer and award yourself marks. Press <strong>Finish &amp; See Results</strong> at the end.</p></div>
+<div class="card"><h2>Section A &mdash; Multiple Choice <span class="badge b2">10 &times; 1 = 10</span></h2><div class="qz" id="a0"><div class="qtext">1. Which of the following is a luminous object?</div><button class="opt" onclick="objAns('a0','A',0,2)">Moon</button><button class="opt" onclick="objAns('a0','A',1,2)">Mirror</button><button class="opt" onclick="objAns('a0','A',2,2)">Sun</button><button class="opt" onclick="objAns('a0','A',3,2)">Venus</button><div class="explain" id="a0-x"><strong>Explanation:</strong> The Sun gives out its own light. The Moon, a mirror and Venus only send back light that falls on them.</div></div><div class="qz" id="a1"><div class="qtext">2. We see the Moon in the night sky because it:</div><button class="opt" onclick="objAns('a1','A',0,1)">Produces its own light</button><button class="opt" onclick="objAns('a1','A',1,1)">Reflects sunlight</button><button class="opt" onclick="objAns('a1','A',2,1)">Is a burning object</button><button class="opt" onclick="objAns('a1','A',3,1)">Is a transparent object</button><div class="explain" id="a1-x"><strong>Explanation:</strong> The Moon is non-luminous; it is seen by the sunlight it reflects.</div></div><div class="qz" id="a2"><div class="qtext">3. Which of these is a translucent material?</div><button class="opt" onclick="objAns('a2','A',0,2)">Clear glass</button><button class="opt" onclick="objAns('a2','A',1,2)">Cardboard</button><button class="opt" onclick="objAns('a2','A',2,2)">Tracing paper</button><button class="opt" onclick="objAns('a2','A',3,2)">Steel plate</button><div class="explain" id="a2-x"><strong>Explanation:</strong> Tracing paper (like frosted glass) lets light pass partly. Clear glass is transparent; cardboard and steel are opaque.</div></div><div class="qz" id="a3"><div class="qtext">4. The shadow of a red ball in white light appears:</div><button class="opt" onclick="objAns('a3','A',0,1)">Red</button><button class="opt" onclick="objAns('a3','A',1,1)">A dark patch</button><button class="opt" onclick="objAns('a3','A',2,1)">Pink</button><button class="opt" onclick="objAns('a3','A',3,1)">White</button><div class="explain" id="a3-x"><strong>Explanation:</strong> A shadow only shows the outline of the object. The colour of the object never changes the colour of its shadow.</div></div><div class="qz" id="a4"><div class="qtext">5. Which set of three things is needed to form a shadow?</div><button class="opt" onclick="objAns('a4','A',0,1)">Source of light, mirror, screen</button><button class="opt" onclick="objAns('a4','A',1,1)">Source of light, opaque object, screen</button><button class="opt" onclick="objAns('a4','A',2,1)">Transparent object, screen, mirror</button><button class="opt" onclick="objAns('a4','A',3,1)">Opaque object, mirror, lens</button><div class="explain" id="a4-x"><strong>Explanation:</strong> A shadow needs a source of light, an opaque object and a screen.</div></div><div class="qz" id="a5"><div class="qtext">6. The image formed on the screen of a pinhole camera is:</div><button class="opt" onclick="objAns('a5','A',0,1)">Erect</button><button class="opt" onclick="objAns('a5','A',1,1)">Inverted (upside down)</button><button class="opt" onclick="objAns('a5','A',2,1)">Larger than the screen always</button><button class="opt" onclick="objAns('a5','A',3,1)">Not formed at all</button><div class="explain" id="a5-x"><strong>Explanation:</strong> Rays from the top of the object cross rays from the bottom at the pinhole, so the image is inverted.</div></div><div class="qz" id="a6"><div class="qtext">7. In a plane mirror, the image of an object is formed:</div><button class="opt" onclick="objAns('a6','A',0,2)">In front of the mirror</button><button class="opt" onclick="objAns('a6','A',1,2)">On the mirror surface</button><button class="opt" onclick="objAns('a6','A',2,2)">As far behind the mirror as the object is in front</button><button class="opt" onclick="objAns('a6','A',3,2)">Very far behind the mirror</button><div class="explain" id="a6-x"><strong>Explanation:</strong> The image in a plane mirror is as far behind the mirror as the object is in front of it.</div></div><div class="qz" id="a7"><div class="qtext">8. Which letter looks unchanged when laterally inverted in a plane mirror?</div><button class="opt" onclick="objAns('a7','A',0,2)">R</button><button class="opt" onclick="objAns('a7','A',1,2)">F</button><button class="opt" onclick="objAns('a7','A',2,2)">T</button><button class="opt" onclick="objAns('a7','A',3,2)">S</button><div class="explain" id="a7-x"><strong>Explanation:</strong> T is symmetrical left to right, so its mirror image looks the same.</div></div><div class="qz" id="a8"><div class="qtext">9. A periscope uses:</div><button class="opt" onclick="objAns('a8','A',0,1)">One plane mirror</button><button class="opt" onclick="objAns('a8','A',1,1)">Two plane mirrors</button><button class="opt" onclick="objAns('a8','A',2,1)">Three plane mirrors</button><button class="opt" onclick="objAns('a8','A',3,1)">Two lenses</button><div class="explain" id="a8-x"><strong>Explanation:</strong> A periscope is a Z-shaped box with two plane mirrors.</div></div><div class="qz" id="a9"><div class="qtext">10. A kaleidoscope is made using:</div><button class="opt" onclick="objAns('a9','A',0,1)">Two mirror strips</button><button class="opt" onclick="objAns('a9','A',1,1)">Three mirror strips</button><button class="opt" onclick="objAns('a9','A',2,1)">One mirror</button><button class="opt" onclick="objAns('a9','A',3,1)">A pinhole</button><div class="explain" id="a9-x"><strong>Explanation:</strong> A kaleidoscope has three mirror strips; reflections of reflections make patterns.</div></div></div>
+<div class="card"><h2>Section B &mdash; Assertion &amp; Reason <span class="badge b2">5 &times; 1 = 5</span></h2><div class="qz" id="b0"><div class="qtext">1. <div class="ar"><strong>Assertion (A):</strong> The Moon is a non-luminous object.<br><strong>Reason (R):</strong> The Moon does not produce its own light and shines by reflecting sunlight.</div></div><button class="opt" onclick="objAns('b0','B',0,0)">(a) Both Assertion and Reason are true, and Reason correctly explains the Assertion.</button><button class="opt" onclick="objAns('b0','B',1,0)">(b) Both Assertion and Reason are true, but Reason does NOT correctly explain the Assertion.</button><button class="opt" onclick="objAns('b0','B',2,0)">(c) Assertion is true, but Reason is false.</button><button class="opt" onclick="objAns('b0','B',3,0)">(d) Assertion is false, but Reason is true.</button><div class="explain" id="b0-x"><strong>Explanation:</strong> Both true; the reason explains why the Moon is non-luminous.</div></div><div class="qz" id="b1"><div class="qtext">2. <div class="ar"><strong>Assertion (A):</strong> The image formed by a plane mirror cannot be caught on a screen.<br><strong>Reason (R):</strong> The image is formed behind the mirror, where light does not actually reach.</div></div><button class="opt" onclick="objAns('b1','B',0,0)">(a) Both Assertion and Reason are true, and Reason correctly explains the Assertion.</button><button class="opt" onclick="objAns('b1','B',1,0)">(b) Both Assertion and Reason are true, but Reason does NOT correctly explain the Assertion.</button><button class="opt" onclick="objAns('b1','B',2,0)">(c) Assertion is true, but Reason is false.</button><button class="opt" onclick="objAns('b1','B',3,0)">(d) Assertion is false, but Reason is true.</button><div class="explain" id="b1-x"><strong>Explanation:</strong> Both are true, and the reason explains why a screen cannot show the image.</div></div><div class="qz" id="b2"><div class="qtext">3. <div class="ar"><strong>Assertion (A):</strong> The shadow of a green leaf is green in colour.<br><strong>Reason (R):</strong> A shadow shows only the outline of the object.</div></div><button class="opt" onclick="objAns('b2','B',0,3)">(a) Both Assertion and Reason are true, and Reason correctly explains the Assertion.</button><button class="opt" onclick="objAns('b2','B',1,3)">(b) Both Assertion and Reason are true, but Reason does NOT correctly explain the Assertion.</button><button class="opt" onclick="objAns('b2','B',2,3)">(c) Assertion is true, but Reason is false.</button><button class="opt" onclick="objAns('b2','B',3,3)">(d) Assertion is false, but Reason is true.</button><div class="explain" id="b2-x"><strong>Explanation:</strong> The assertion is false: the shadow is a dark patch whatever the object’s colour. The reason is true.</div></div><div class="qz" id="b3"><div class="qtext">4. <div class="ar"><strong>Assertion (A):</strong> The image in a pinhole camera is inverted.<br><strong>Reason (R):</strong> Rays from the top of the object cross rays from the bottom at the pinhole.</div></div><button class="opt" onclick="objAns('b3','B',0,0)">(a) Both Assertion and Reason are true, and Reason correctly explains the Assertion.</button><button class="opt" onclick="objAns('b3','B',1,0)">(b) Both Assertion and Reason are true, but Reason does NOT correctly explain the Assertion.</button><button class="opt" onclick="objAns('b3','B',2,0)">(c) Assertion is true, but Reason is false.</button><button class="opt" onclick="objAns('b3','B',3,0)">(d) Assertion is false, but Reason is true.</button><div class="explain" id="b3-x"><strong>Explanation:</strong> Both true; the crossing of rays at the pinhole is exactly why the image is upside down.</div></div><div class="qz" id="b4"><div class="qtext">5. <div class="ar"><strong>Assertion (A):</strong> The word AMBULANCE is written laterally inverted on the front of the vehicle.<br><strong>Reason (R):</strong> Light travels in straight lines.</div></div><button class="opt" onclick="objAns('b4','B',0,1)">(a) Both Assertion and Reason are true, and Reason correctly explains the Assertion.</button><button class="opt" onclick="objAns('b4','B',1,1)">(b) Both Assertion and Reason are true, but Reason does NOT correctly explain the Assertion.</button><button class="opt" onclick="objAns('b4','B',2,1)">(c) Assertion is true, but Reason is false.</button><button class="opt" onclick="objAns('b4','B',3,1)">(d) Assertion is false, but Reason is true.</button><div class="explain" id="b4-x"><strong>Explanation:</strong> Both statements are true, but the reason does not explain the assertion. The word is inverted so that it reads correctly in a driver’s rear-view mirror.</div></div></div>
+<div class="card"><h2>Section C &mdash; True or False <span class="badge b2">5 &times; 1 = 5</span></h2><div class="qz" id="c0"><div class="qtext">1. Light can be seen coming through a bent pipe.</div><button class="opt" onclick="objAns('c0','C',0,1)">True</button><button class="opt" onclick="objAns('c0','C',1,1)">False</button><div class="explain" id="c0-x"><strong>Explanation:</strong> False. Light travels in straight lines, so it cannot bend around the pipe.</div></div><div class="qz" id="c1"><div class="qtext">2. A mirror changes the direction of light falling on it.</div><button class="opt" onclick="objAns('c1','C',0,0)">True</button><button class="opt" onclick="objAns('c1','C',1,0)">False</button><div class="explain" id="c1-x"><strong>Explanation:</strong> True. This change of direction is called reflection of light.</div></div><div class="qz" id="c2"><div class="qtext">3. The image of an object in a plane mirror is smaller than the object.</div><button class="opt" onclick="objAns('c2','C',0,1)">True</button><button class="opt" onclick="objAns('c2','C',1,1)">False</button><div class="explain" id="c2-x"><strong>Explanation:</strong> False. The image is the same size as the object.</div></div><div class="qz" id="c3"><div class="qtext">4. Moving an object closer to the light source makes its shadow smaller.</div><button class="opt" onclick="objAns('c3','C',0,1)">True</button><button class="opt" onclick="objAns('c3','C',1,1)">False</button><div class="explain" id="c3-x"><strong>Explanation:</strong> False. The shadow becomes larger as the object moves closer to the source.</div></div><div class="qz" id="c4"><div class="qtext">5. A periscope can be used in a submarine to see objects above the water.</div><button class="opt" onclick="objAns('c4','C',0,0)">True</button><button class="opt" onclick="objAns('c4','C',1,0)">False</button><div class="explain" id="c4-x"><strong>Explanation:</strong> True. The two plane mirrors let the observer see what is hidden from direct view.</div></div></div>
+<div class="card"><h2>Section D &mdash; Short Answer <span class="badge b2">4 &times; 2 = 8</span></h2><div class="sq" id="d0"><div class="qhead"><div class="qtext">1. Differentiate between luminous and non-luminous objects with one example each. <span class="badge b2">2 marks</span></div><button class="showbtn" onclick="reveal('d0',this)">Show model answer</button></div><div class="answer" id="d0-a"><strong>Luminous</strong> objects give out their own light, e.g. the Sun or a firefly (1 mark). <strong>Non-luminous</strong> objects do not produce light; we see them because they reflect light, e.g. the Moon or a mirror (1 mark).<div class="selfmark"><strong>Self-assessment:</strong> compare with the model answer and award yourself marks (max 2)<br><button class="mk" data-v="0" onclick="selfMark('d0','D',0)">0</button><button class="mk" data-v="1" onclick="selfMark('d0','D',1)">1</button><button class="mk" data-v="2" onclick="selfMark('d0','D',2)">2</button></div></div></div><div class="sq" id="d1"><div class="qhead"><div class="qtext">2. Why is the shadow of a blue book not blue? <span class="badge b2">2 marks</span></div><button class="showbtn" onclick="reveal('d1',this)">Show model answer</button></div><div class="answer" id="d1-a">A shadow is a dark region where the opaque book blocks light from reaching the screen (1 mark). It shows only the outline; no light reaches that region, so it looks dark whatever the colour of the object (1 mark).<div class="selfmark"><strong>Self-assessment:</strong> compare with the model answer and award yourself marks (max 2)<br><button class="mk" data-v="0" onclick="selfMark('d1','D',0)">0</button><button class="mk" data-v="1" onclick="selfMark('d1','D',1)">1</button><button class="mk" data-v="2" onclick="selfMark('d1','D',2)">2</button></div></div></div><div class="sq" id="d2"><div class="qhead"><div class="qtext">3. What is lateral inversion? Give one example. <span class="badge b2">2 marks</span></div><button class="showbtn" onclick="reveal('d2',this)">Show model answer</button></div><div class="answer" id="d2-a">In lateral inversion the left side of an object appears as the right side in its image in a plane mirror (1 mark). Example: AMBULANCE is written laterally inverted on the vehicle so it reads correctly in the rear-view mirror of drivers ahead (1 mark).<div class="selfmark"><strong>Self-assessment:</strong> compare with the model answer and award yourself marks (max 2)<br><button class="mk" data-v="0" onclick="selfMark('d2','D',0)">0</button><button class="mk" data-v="1" onclick="selfMark('d2','D',1)">1</button><button class="mk" data-v="2" onclick="selfMark('d2','D',2)">2</button></div></div></div><div class="sq" id="d3"><div class="qhead"><div class="qtext">4. What is a periscope? State one use. <span class="badge b2">2 marks</span></div><button class="showbtn" onclick="reveal('d3',this)">Show model answer</button></div><div class="answer" id="d3-a">A periscope is a Z-shaped box with two plane mirrors that lets us see things hidden from direct view (1 mark). Use: in submarines to see above the water, or in tanks and bunkers (1 mark).<div class="selfmark"><strong>Self-assessment:</strong> compare with the model answer and award yourself marks (max 2)<br><button class="mk" data-v="0" onclick="selfMark('d3','D',0)">0</button><button class="mk" data-v="1" onclick="selfMark('d3','D',1)">1</button><button class="mk" data-v="2" onclick="selfMark('d3','D',2)">2</button></div></div></div></div>
+<div class="card"><h2>Section E &mdash; Explain <span class="badge b3">4 &times; 3 = 12</span></h2><div class="sq" id="e0"><div class="qhead"><div class="qtext">1. Classify materials as transparent, translucent and opaque, with one example each. <span class="badge b3">3 marks</span></div><button class="showbtn" onclick="reveal('e0',this)">Show model answer</button></div><div class="answer" id="e0-a"><strong>Transparent</strong>: light passes almost completely, e.g. clear glass, water (1). <strong>Translucent</strong>: light passes partly, e.g. tracing paper, frosted glass (1). <strong>Opaque</strong>: light does not pass at all, e.g. cardboard, steel plate (1).<div class="selfmark"><strong>Self-assessment:</strong> compare with the model answer and award yourself marks (max 3)<br><button class="mk" data-v="0" onclick="selfMark('e0','E',0)">0</button><button class="mk" data-v="1" onclick="selfMark('e0','E',1)">1</button><button class="mk" data-v="2" onclick="selfMark('e0','E',2)">2</button><button class="mk" data-v="3" onclick="selfMark('e0','E',3)">3</button></div></div></div><div class="sq" id="e1"><div class="qhead"><div class="qtext">2. Describe an activity to show that light travels in a straight line. <span class="badge b3">3 marks</span></div><button class="showbtn" onclick="reveal('e1',this)">Show model answer</button></div><div class="answer" id="e1-a"><strong>Set-up (1):</strong> look at a lit lamp through a straight pipe, then through a bent pipe. <strong>Observation (1):</strong> the lamp is visible through the straight pipe but not when the pipe is bent. <strong>Conclusion (1):</strong> light travels in straight lines and cannot bend around the curve.<div class="selfmark"><strong>Self-assessment:</strong> compare with the model answer and award yourself marks (max 3)<br><button class="mk" data-v="0" onclick="selfMark('e1','E',0)">0</button><button class="mk" data-v="1" onclick="selfMark('e1','E',1)">1</button><button class="mk" data-v="2" onclick="selfMark('e1','E',2)">2</button><button class="mk" data-v="3" onclick="selfMark('e1','E',3)">3</button></div></div></div><div class="sq" id="e2"><div class="qhead"><div class="qtext">3. What three things are needed to form a shadow? Explain how a shadow is formed. <span class="badge b3">3 marks</span></div><button class="showbtn" onclick="reveal('e2',this)">Show model answer</button></div><div class="answer" id="e2-a">A source of light, an opaque object and a screen (2 marks). The object blocks the straight-travelling light, so the region behind it on the screen gets no light and appears as a dark patch (1 mark).<div class="selfmark"><strong>Self-assessment:</strong> compare with the model answer and award yourself marks (max 3)<br><button class="mk" data-v="0" onclick="selfMark('e2','E',0)">0</button><button class="mk" data-v="1" onclick="selfMark('e2','E',1)">1</button><button class="mk" data-v="2" onclick="selfMark('e2','E',2)">2</button><button class="mk" data-v="3" onclick="selfMark('e2','E',3)">3</button></div></div></div><div class="sq" id="e3"><div class="qhead"><div class="qtext">4. Explain why the Moon is visible at night although it is non-luminous. <span class="badge b3">3 marks</span></div><button class="showbtn" onclick="reveal('e3',this)">Show model answer</button></div><div class="answer" id="e3-a">The Moon does not produce its own light (1). Sunlight falls on the Moon and is reflected by it (1). This reflected light reaches our eyes, so we see the Moon (1).<div class="selfmark"><strong>Self-assessment:</strong> compare with the model answer and award yourself marks (max 3)<br><button class="mk" data-v="0" onclick="selfMark('e3','E',0)">0</button><button class="mk" data-v="1" onclick="selfMark('e3','E',1)">1</button><button class="mk" data-v="2" onclick="selfMark('e3','E',2)">2</button><button class="mk" data-v="3" onclick="selfMark('e3','E',3)">3</button></div></div></div></div>
+<div class="card"><h2>Section F &mdash; Long Answer <span class="badge b5">2 &times; 5 = 10</span></h2><div class="sq" id="f0"><div class="qhead"><div class="qtext">1. Describe how a pinhole camera works. Why is the image formed upside down? <span class="badge b5">5 marks</span></div><button class="showbtn" onclick="reveal('f0',this)">Show model answer</button></div><div class="answer" id="f0-a"><strong>Construction (1):</strong> a closed box with a tiny hole in the middle of one face and a translucent screen (e.g. tracing paper) on the opposite face.<br><strong>Working (2):</strong> light from each point of the object (e.g. a candle flame) travels in a straight line through the pinhole and falls on the screen, forming an image.<br><strong>Inverted image (2):</strong> rays from the top of the object go downwards through the hole and reach the bottom of the screen; rays from the bottom go upwards and reach the top. The rays cross at the pinhole, so the image is upside down.<div class="selfmark"><strong>Self-assessment:</strong> compare with the model answer and award yourself marks (max 5)<br><button class="mk" data-v="0" onclick="selfMark('f0','F',0)">0</button><button class="mk" data-v="1" onclick="selfMark('f0','F',1)">1</button><button class="mk" data-v="2" onclick="selfMark('f0','F',2)">2</button><button class="mk" data-v="3" onclick="selfMark('f0','F',3)">3</button><button class="mk" data-v="4" onclick="selfMark('f0','F',4)">4</button><button class="mk" data-v="5" onclick="selfMark('f0','F',5)">5</button></div></div></div><div class="sq" id="f1"><div class="qhead"><div class="qtext">2. List five characteristics of the image formed by a plane mirror. <span class="badge b5">5 marks</span></div><button class="showbtn" onclick="reveal('f1',this)">Show model answer</button></div><div class="answer" id="f1-a">(1 mark each) The image is: the <strong>same size</strong> as the object; <strong>erect</strong> (upright); <strong>cannot be obtained on a screen</strong>; formed <strong>as far behind the mirror</strong> as the object is in front; and <strong>laterally inverted</strong> (left appears as right).<div class="selfmark"><strong>Self-assessment:</strong> compare with the model answer and award yourself marks (max 5)<br><button class="mk" data-v="0" onclick="selfMark('f1','F',0)">0</button><button class="mk" data-v="1" onclick="selfMark('f1','F',1)">1</button><button class="mk" data-v="2" onclick="selfMark('f1','F',2)">2</button><button class="mk" data-v="3" onclick="selfMark('f1','F',3)">3</button><button class="mk" data-v="4" onclick="selfMark('f1','F',4)">4</button><button class="mk" data-v="5" onclick="selfMark('f1','F',5)">5</button></div></div></div></div>
+<div style="text-align:center;margin-bottom:18px"><button class="finishbtn" onclick="finish()">&#127937; Finish &amp; See Results</button></div>
+<div class="card results" id="results"></div>
+<footer>Light: Shadows and Reflections &middot; Class 7 NCERT Curiosity Quiz</footer></div>
+<script>
+var SEC={A:{n:'A \u00b7 Multiple choice',max:10,got:0},B:{n:'B \u00b7 Assertion & Reason',max:5,got:0},C:{n:'C \u00b7 True / False',max:5,got:0},D:{n:'D \u00b7 Short answer (2 marks)',max:8,got:0},E:{n:'E \u00b7 Explain (3 marks)',max:12,got:0},F:{n:'F \u00b7 Long answer (5 marks)',max:10,got:0}};
+var TOTALQ=30, done={}, marks={};
+function refresh(){var t=0;for(var k in SEC){t+=SEC[k].got;}
+ document.getElementById('score').textContent=t;
+ document.getElementById('prog').textContent=Object.keys(done).length+' / '+TOTALQ+' attempted';
+ document.getElementById('barFill').style.width=Math.round(Object.keys(done).length/TOTALQ*100)+'%';}
+function objAns(qid,sec,chosen,correct){
+ var o=document.querySelectorAll('#'+qid+' .opt'); if(o[0].dataset.l){return;}
+ o.forEach(function(b,i){b.dataset.l=1;b.disabled=true;if(i===correct){b.classList.add('correct');}else if(i===chosen){b.classList.add('wrong');}});
+ if(chosen===correct){SEC[sec].got+=1;}
+ done[qid]=1; document.getElementById(qid+'-x').classList.add('show'); refresh();}
+function reveal(qid,btn){var a=document.getElementById(qid+'-a');a.classList.toggle('show');
+ btn.textContent=a.classList.contains('show')?'Hide model answer':'Show model answer';}
+function selfMark(qid,sec,val){var prev=marks[qid]||0;marks[qid]=val;SEC[sec].got+=val-prev;done[qid]=1;
+ document.querySelectorAll('#'+qid+' .mk').forEach(function(b){b.classList.toggle('sel',+b.dataset.v===val);});refresh();}
+function finish(){var t=0,rows='';
+ for(var k in SEC){rows+='<tr><td>'+SEC[k].n+'</td><td>'+SEC[k].got+' / '+SEC[k].max+'</td></tr>';t+=SEC[k].got;}
+ var left=TOTALQ-Object.keys(done).length, pct=Math.round(t/50*100);
+ var m=pct>=80?'\ud83c\udfc6':(pct>=50?'\ud83c\udf1f':'\ud83d\udcaa');
+ var msg=pct>=80?'Outstanding! You have mastered this chapter.':(pct>=50?'Good effort! Revise the missed points and try again.':'Keep going! Re-read the chapter and attempt again.');
+ var r=document.getElementById('results');
+ r.innerHTML='<div class="medal">'+m+'</div><h2>'+t+' / 50 ('+pct+'%)</h2>'+(left?'<p>'+left+' question(s) not attempted yet.</p>':'')+'<table><tr><th>Section</th><th>Marks</th></tr>'+rows+'</table><p>'+msg+'</p><button class="resetbtn" onclick="location.reload()">\ud83d\udd04 Try Again</button>';
+ r.classList.add('show'); r.scrollIntoView({behavior:'smooth'});}
+refresh();
+</script></body></html>
